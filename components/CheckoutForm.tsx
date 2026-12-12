@@ -9,14 +9,12 @@ declare global {
   }
 }
 
-const orderOptions = {
-  '1 Carton of 12pcs Glass Container (₦135,000)': { value: 135000, quantity: 1 },
-  '2 Cartons of 12pcs Glass Container (₦261,000)': { value: 261000, quantity: 2 },
-  '3 Cartons of 12pcs Glass Container (₦394,000)': { value: 394000, quantity: 3 },
-  '4 Cartons of 12pcs Glass Container (₦522,000)': { value: 522000, quantity: 4 },
-} as const;
+import { contents, money, type BowlSet } from '@/app/sets';
 
-export default function CheckoutForm() {
+export default function CheckoutForm({ selected }: { selected: BowlSet }) {
+  const [quantity, setQuantity] = useState(1);
+  const total = selected.price * quantity;
+  const description = selected.name + ' (' + selected.count + ' bowls)';
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -48,7 +46,8 @@ export default function CheckoutForm() {
     setIsSubmitting(true);
 
     const formData = new FormData(formRef.current);
-    const selectedOrder = orderOptions[formData.get('Quantity') as keyof typeof orderOptions];
+    const selectedOrder = { value: total, quantity };
+    formData.set('Quantity', quantity + ' × ' + description + ' · ' + contents(selected) + ' per set · ' + money(total));
     const eventId = crypto.randomUUID();
 
     if (selectedOrder) {
@@ -56,7 +55,7 @@ export default function CheckoutForm() {
         currency: 'NGN',
         value: selectedOrder.value,
         num_items: selectedOrder.quantity,
-        content_name: '12-Piece Glass Container Set',
+        content_name: description,
         content_type: 'product',
       });
     }
@@ -65,6 +64,7 @@ export default function CheckoutForm() {
       const response = await fetch('/api/order', {
         method: 'POST',
         body: JSON.stringify({
+          set: selected.id,
           formData: Object.fromEntries(formData.entries()),
           value: selectedOrder?.value,
           quantity: selectedOrder?.quantity,
@@ -76,7 +76,8 @@ export default function CheckoutForm() {
 
       if (response.ok) {
         const params = new URLSearchParams({
-          value: String(selectedOrder?.value ?? 135000),
+          value: String(total),
+          set: selected.id,
           quantity: String(selectedOrder?.quantity ?? 1),
           eventId,
         });
@@ -100,7 +101,7 @@ export default function CheckoutForm() {
             <h2 id="confirm-order-title" className="text-2xl font-extrabold text-center mb-4">Confirm Your Order</h2>
             <div className="space-y-4 text-sm md:text-base text-gray-700 text-center">
               <p>We spend a lot of money packaging orders and delivering products across Nigeria.</p>
-              <p>To help us serve our customers better, we kindly ask that you only submit this order if you are ready to receive and pay for your 12-piece glass container carton upon delivery.</p>
+              <p>To help us serve our customers better, we kindly ask that you only submit this order if you are ready to receive and pay for your {description} order for {money(total)} upon delivery.</p>
               <p className="text-red-600 font-semibold">If you are not ready to complete your purchase at this time, please click No and cancel your order.</p>
               <p className="text-green-600 font-semibold">If you are ready to receive and pay for your glass container set upon delivery, click Yes to continue.</p>
             </div>
@@ -194,25 +195,21 @@ export default function CheckoutForm() {
           <input type="text" id="delivery-address" autoComplete="street-address" name="Address" required placeholder="House number, street, landmark..." className="w-full p-3 border border-orange-300 rounded-lg focus:ring-2 focus:ring-orange-600 outline-none" />
         </div>
 
-        {/* Package Selection */}
-        <fieldset className="quantity-options">
-          <legend>Select your quantity</legend>
-          <div className="quantity-list">
-            {Object.entries(orderOptions).map(([value, order]) => (
-              <label className="quantity-option" key={value}>
-                <input type="radio" name="Quantity" value={value} required defaultChecked={order.quantity === 1} />
-                <span className="quantity-description">
-                  {order.quantity} {order.quantity === 1 ? 'carton' : 'cartons'}
-                  <small>12 pieces per carton</small>
-                </span>
-                <span className="quantity-price">{new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(order.value)}</span>
-              </label>
+        <div>
+          <strong>{description}</strong>
+          <p>{contents(selected)} per set</p>
+          <a className="underline" href="#sizes">Change set</a>
+          <label htmlFor="set-count" className="block mt-4">Number of sets</label>
+          <select id="set-count" name="Quantity" className="w-full p-3" value={quantity}
+            onChange={event => setQuantity(Number(event.target.value))}>
+            {[1, 2, 3, 4].map(count => (
+              <option key={count} value={count}>{count} {count === 1 ? 'set' : 'sets'} · {money(count * selected.price)}</option>
             ))}
-          </div>
-        </fieldset>
+          </select>
+        </div>
 
         <button type="submit" disabled={isSubmitting} className="w-full bg-orange-600 text-white font-bold py-4 rounded-lg hover:bg-orange-700 transition-colors disabled:opacity-70 mt-6 shadow-md">
-          {isSubmitting ? 'Processing Order...' : 'Order Now — Free Delivery'}
+          {isSubmitting ? 'Processing Order...' : 'Order now · ' + money(total)}
         </button>
       </form>
     </div>

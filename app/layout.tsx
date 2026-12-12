@@ -6,8 +6,8 @@ import Script from "next/script";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ruach Store - 12-Piece Glass Storage Set",
-  description: "Keep your food fresh, organized, and safe with a 12-piece borosilicate glass storage set.",
+  title: "Ruach Store - Glass Food Storage Sets",
+  description: "Choose 6, 8 or 12 glass bowls for lunches, soups and family meals. Free delivery across Nigeria.",
   icons: {
     icon: "/favicon.ico",
   },
