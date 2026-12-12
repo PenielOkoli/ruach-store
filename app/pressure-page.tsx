@@ -17,9 +17,9 @@ const features = [
 
 const specs = [
   ['Set options', '6, 8 or 12 bowls'],
-  ['6-bowl sets', '1.5 L, 2 L or mixed sizes'],
+  ['6-bowl sets', '1.5 L, 2 L, 2.6 L or mixed sizes'],
   ['8-bowl sets', '1 L or mixed sizes'],
-  ['Available large sizes', '1 L, 1.5 L and 2 L'],
+  ['Available large sizes', '1 L, 1.5 L, 2 L and 2.6 L'],
   ['12-bowl set', '150 ml to 1,040 ml'],
   ['Included', 'One lid per bowl'],
   ['Delivery', 'Pay on delivery across Nigeria'],
@@ -100,8 +100,8 @@ export default function PressurePage() {
                     </button>
                   ))}
                 </div>
-                <p><strong>{money(selected.price)}</strong> <del>{money(selected.regular)}</del>
-                  <span>Save {money(selected.regular - selected.price)}</span>
+                <p><strong>{money(selected.price)}</strong> {selected.regular > selected.price && <><del>{money(selected.regular)}</del>
+                  <span>Save {money(selected.regular - selected.price)}</span></>}
                 </p>
                 <a href="#order" className="primary-button">Order {selected.count} bowls →</a>
               </div>
@@ -131,8 +131,8 @@ export default function PressurePage() {
             <div className="health-grid">
               {bowls.map((bowl, i) => (
                 <article key={bowl.size}>
-                  <img loading="lazy" style={{objectFit:'contain'}} src={imagePath([3,1,2][i])} alt={bowl.name} />
-                  <h3>{bowl.size} · {['Fruit and snacks','Lunch and leftovers','Soups and stews'][i]}</h3>
+                  <img loading="lazy" style={{objectFit:'contain'}} src={imagePath([3,1,2,10][i])} alt={bowl.name} />
+                  <h3>{bowl.size} · {['Fruit and snacks','Lunch and leftovers','Soups and stews','Bulk cooking'][i]}</h3>
                   <p>{bowl.name}</p>
                 </article>
               ))}
