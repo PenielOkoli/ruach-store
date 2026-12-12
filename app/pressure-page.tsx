@@ -7,12 +7,12 @@ import CheckoutForm from '@/components/CheckoutForm';
 import PayOnDelivery from '@/components/PayOnDelivery';
 
 const features = [
-  ['Clear glass', 'Spot leftovers without lifting the lid.'],
-  ['Matching lids', 'Each bowl comes with its own cover.'],
-  ['A size for each meal', 'Pack a single lunch or save a family portion.'],
-  ['Stackable bowls', 'Make more room on the fridge shelf.'],
-  ['Easy to clean', 'Smooth glass makes washing up simple.'],
-  ['Flexible sets', 'Choose matching bowls or a mix of sizes.'],
+  ['BPA-free glass', 'Your food rests against glass, which contains no BPA.'],
+  ['Easy to wash', 'Smooth, non-porous glass makes it easy to wash away food residue.'],
+  ['Odour resistance', 'Glass won’t absorb the smell of yesterday’s stew or pass it on to fresh fruit.'],
+  ['Less food handling', 'See what’s inside without opening each bowl or touching the food.'],
+  ['Prevent cross-contamination', 'Keep ready-to-eat meals covered and above raw meat in the fridge.'],
+  ['Cool leftovers quickly', 'Divide a big pot of soup into shallow portions and refrigerate promptly.'],
 ];
 
 const specs = [
@@ -109,7 +109,7 @@ export default function PressurePage() {
           </div>
         </section>
         <section id="features" className="product-video-section product-video-secondary"><div className="shell"><div className="section-intro centered"><p className="eyebrow">A closer look</p><h2>Fresh food, <em>less waste.</em></h2><p>See how the glass containers fit into everyday meal prep, leftovers, and a more organized kitchen.</p></div><video className="product-video" controls playsInline preload="metadata"><source src="/glass-storage-video-2.mp4" type="video/mp4" />Your browser does not support the video element.</video></div></section>
-        <section className="feature-band"><div className="shell"><div className="section-intro"><p className="eyebrow">Features</p><h2>Everything your kitchen needs for <em>better storage.</em></h2><p>Save money, eat healthier, and enjoy a beautifully organized kitchen with less effort every day.</p></div><div className="feature-grid">{features.map(([title, description]) => <article className="feature-card" key={title}><div className="feature-icon"><CheckIcon /></div><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>
+        <section className="feature-band"><div className="shell"><div className="section-intro"><p className="eyebrow">Food safety</p><h2>How glass helps you <em>store food safely.</em></h2><p>From sliced fruit to Sunday stew, here’s how to keep meals clean and covered.</p></div><div className="feature-grid">{features.map(([title, description]) => <article className="feature-card" key={title}><div className="feature-icon"><CheckIcon /></div><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>
         <section className="specs-section shell"><div className="section-intro"><p className="eyebrow">Compare the sets</p><h2>Glass that fits<br /><em>real life.</em></h2><p>Choose six or eight larger bowls for full meals, or twelve smaller bowls for snacks, sauces and sides.</p></div><div className="specs-table">{specs.map(([label, value]) => <div className="spec-row" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></section>
         <section id="how-it-works" className="how-section shell"><div className="section-intro centered"><p className="eyebrow">Simple from the first use</p><h2>From fridge to table<br /><em>in three steps.</em></h2></div><div className="steps-grid"><article><span>01</span><h3>Prep and store</h3><p>Choose the shape and size that fits your meal, then snap the lid closed.</p></article><article><span>02</span><h3>Reheat with ease</h3><p>Check the care instructions for your bowl before reheating.</p></article><article><span>03</span><h3>Clean and stack</h3><p>Wash and dry the bowls, then stack them for the next meal.</p></article></div></section>
         <section className="video-feature video-feature-light">
