@@ -131,7 +131,7 @@ export default function PressurePage() {
             <div className="health-grid">
               {bowls.map((bowl, i) => (
                 <article key={bowl.size}>
-                  <img loading="lazy" style={{objectFit:'contain'}} src={imagePath([3,1,2,12][i])} alt={bowl.name} />
+                  <img loading="lazy" style={{objectFit:'contain'}} src={imagePath([3,1,2,14][i])} alt={bowl.name} />
                   <h3>{bowl.size} · {['Fruit and snacks','Lunch and leftovers','Soups and stews','Bulk cooking'][i]}</h3>
                   <p>{bowl.name}</p>
                 </article>

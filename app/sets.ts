@@ -2,7 +2,7 @@ export const bowls = [
   { size: '1 L', name: 'Ribbed glass with coral lid', photos: [8, 6, 3] },
   { size: '1.5 L', name: 'Rectangular glass with aqua clips', photos: [1, 5, 0] },
   { size: '2 L', name: 'Deep round glass with green handle', photos: [7, 4, 2] },
-  { size: '2.6 L', name: 'Deep rectangular glass with charcoal clips', photos: [12] },
+  { size: '2.6 L', name: 'Deep rectangular glass with charcoal clips', photos: [14] },
 ];
 
 export const sets = [
