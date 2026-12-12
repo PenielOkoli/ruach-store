@@ -28,5 +28,5 @@ export const amberBowl = { size: '1 L', name: 'Rhombus glass with amber lid', ph
 
 export function contents(set: BowlSet) {
   if (!set.mix.length) return '4 square, 4 round and 4 rectangular bowls';
-  return set.mix.flatMap((qty, i) => qty ? [qty + ' bowls holding ' + ['1 litre', '1.5 litres', '2 litres'][i] + ' each'] : []).join(' · ');
+  return set.mix.flatMap((qty, i) => qty ? [qty + ' bowls (' + bowls[i].size + ')'] : []).join(' · ');
 }
