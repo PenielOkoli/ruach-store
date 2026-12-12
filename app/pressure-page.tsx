@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { sets, bowls, money, contents, type BowlSet } from './sets';
+import { sets, bowls, amberBowl, money, contents, type BowlSet } from './sets';
 
 import CheckoutForm from '@/components/CheckoutForm';
 import PayOnDelivery from '@/components/PayOnDelivery';
@@ -37,13 +37,17 @@ const imagePath = (id: number) => '/bowls/' + id + '.webp';
 export default function PressurePage() {
   const [selected, setSelected] = useState(sets[0]);
   const [photo, setPhoto] = useState(0);
+  const [amber, setAmber] = useState(false);
+  const designs = [bowls[0], amberBowl];
+  const visibleBowls = amber ? [amberBowl, ...bowls.slice(1)] : bowls;
+  const design = selected.mix[0] ? visibleBowls[0].name : '';
   function choose(item: BowlSet) {
     setSelected(item);
     setPhoto(0);
   }
 
   const photos = selected.mix.length
-    ? bowls.flatMap((bowl, size) => selected.mix[size] ? bowl.photos.map((id, index) => ({
+    ? visibleBowls.flatMap((bowl, size) => selected.mix[size] ? bowl.photos.map((id, index) => ({
         src: imagePath(id), size, alt: bowl.name + ' · ' + bowl.size + ', photo ' + (index + 1),
       })) : [])
     : [
@@ -89,17 +93,30 @@ export default function PressurePage() {
                 {sets.filter(item => item.count === selected.count).map(item => (
                   <button key={item.id} aria-pressed={item === selected} onClick={() => choose(item)}>
                     <strong>{item.name}</strong><b>{money(item.price)}</b>
-                    <small>{contents(item)}</small>
+                    <small>{contents(item).split(' · ').map(line => <span key={line} style={{display: 'block'}}>{line}</span>)}</small>
                   </button>
                 ))}
               </div>
               <div className="summary" aria-live="polite">
                 <p>{selected.use}</p>
+                {Boolean(selected.mix[0]) && (
+                  <fieldset id="bowl-style" className="bowl-choice">
+                    <legend>Choose your 1-litre bowls</legend>
+                    {designs.map((option, i) => (
+                      <label key={option.name}>
+                        <input type="radio" name="bowl-design" checked={amber === (i === 1)}
+                          onChange={() => { setPhoto(0); setAmber(i === 1); }} />
+                        <img src={imagePath(option.photos[0])} alt="" />
+                        <span>{i ? 'Rhombus' : 'Ribbed'}<br />{i ? 'Amber lid' : 'Coral lid'}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
                 <div className="sizes-included">
                   {selected.mix.map((qty, i) => qty > 0 && (
                     <button key={i} onClick={() => setPhoto(photos.findIndex(item => item.size === i))}>
-                      <img src={imagePath(bowls[i].photos[0])} alt={bowls[i].name} />
-                      {qty} × {bowls[i].size}
+                      <img src={imagePath(visibleBowls[i].photos[0])} alt={visibleBowls[i].name} />
+                      {qty} bowls<br />{bowls[i].size} each
                     </button>
                   ))}
                 </div>
@@ -128,7 +145,7 @@ export default function PressurePage() {
         <section className="review-section shell"><div className="section-intro centered"><p className="eyebrow">Reviews</p><h2>Loved by families across <em>Nigeria.</em></h2></div><div className="review-grid"><article><p>“My soups and stews stay fresh for days without leaking or smelling up the fridge. My kitchen finally looks organized.”</p><strong>Mrs. Funke Adeyemi</strong><span>Busy mum, Lagos</span></article><article><p>“I pack my kids&apos; lunches in them, reheat food straight in the microwave, and clean up takes seconds.”</p><strong>Mr. Emeka Okonkwo</strong><span>Father of three, Abuja</span></article><article><p>“They keep food fresh and stack neatly in my fridge. This set has become one of the best upgrades in my kitchen.”</p><strong>Mrs. Adaora Chukwu</strong><span>Port Harcourt</span></article></div></section>
         <section className="trust-section"><div className="shell"><div className="section-intro centered"><p className="eyebrow">Why order from us now?</p><h2>A safer, simpler way to <em>store food.</em></h2></div><div className="trust-grid"><article><strong>01</strong><h3>Trusted support</h3><p>Our customer care team stays available to guide and support you after you order.</p></article><article><strong>02</strong><h3>Free doorstep delivery</h3><p>We deliver straight to your doorstep at no extra cost across Nigeria.</p></article><article><strong>03</strong><h3>1-year warranty</h3><p>Your purchase is risk-free. Factory defects are covered by our warranty policy.</p></article><article><strong>04</strong><h3>Fast nationwide delivery</h3><p>Your set can arrive within 3 to 5 business days depending on your location.</p></article></div></div></section>
         <PayOnDelivery />
-        <section id="order" className="order-section"><div className="shell"><div className="order-heading"><p className="eyebrow">Order your glass containers today</p><h2>Place your order and enjoy<br /><em>free delivery nationwide.</em></h2><p>Pay only when it arrives. We&apos;ll call to confirm your delivery details.</p></div><div className="order-card"><CheckoutForm selected={selected} /></div></div></section>
+        <section id="order" className="order-section"><div className="shell"><div className="order-heading"><p className="eyebrow">Order your glass containers today</p><h2>Place your order and enjoy<br /><em>free delivery nationwide.</em></h2><p>Pay only when it arrives. We&apos;ll call to confirm your delivery details.</p></div><div className="order-card"><CheckoutForm selected={selected} design={design} /></div></div></section>
       </main>
       <footer><div className="shell footer-inner"><a className="logo" href="#top">Ruach <span>Store</span></a><p>© 2026 Ruach Store Ltd · Pay on delivery across Nigeria</p></div></footer>
     </div>
