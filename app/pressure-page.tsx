@@ -119,7 +119,7 @@ export default function PressurePage() {
               <h2>Cook today.<br /><em>Pack tomorrow’s lunch.</em></h2>
               <p>Keep fruit ready for breakfast, portion out jollof rice for work and save the rest of the stew for dinner.</p>
             </div>
-            <img src="/glass-kitchen.webp" width="1152" height="768" loading="lazy" style={{width:'100%',height:'auto'}} alt="Glass bowls with sliced fruit, jollof rice and chicken, and a family portion of stew" />
+            <img src="/glass-kitchen-four.webp" width="1152" height="768" loading="lazy" style={{width:'100%',height:'auto'}} alt="Four glass bowls with fruit, jollof rice and chicken, stew, and beans in the 2.6 L bowl" />
           </div>
         </section>
         <section className="health-section">
