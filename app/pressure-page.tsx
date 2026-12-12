@@ -46,9 +46,12 @@ export default function PressurePage() {
     ? bowls.flatMap((bowl, size) => selected.mix[size] ? bowl.photos.map((id, index) => ({
         src: imagePath(id), size, alt: bowl.name + ' · ' + bowl.size + ', photo ' + (index + 1),
       })) : [])
-    : ['detail', 'stack', 'box'].map(view => ({
-        src: '/glass-set-' + view + '.jpg', size: -1, alt: 'Kitchen Classics · ' + view,
-      }));
+    : [
+        { src: '/glass-set-detail.jpg', size: -1, alt: 'Kitchen Classics · detail' },
+        { src: '/glass-set-scale.webp', size: -1, alt: 'Round, square and rectangular bowls stacked on a kitchen counter for size comparison. Video caption reads “It’s on a huge sale now”.' },
+        { src: '/glass-set-stack.jpg', size: -1, alt: 'Kitchen Classics · stack' },
+        { src: '/glass-set-box.jpg', size: -1, alt: 'Kitchen Classics · box' },
+      ];
 
   return (
     <div className="storefront">
