@@ -1,3 +1,4 @@
+import { sets } from '@/app/sets';
 import { NextResponse } from 'next/server';
 
 const pixelId = '4630814730482514';
@@ -14,8 +15,9 @@ async function hashValue(value: string) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const orderValue = Number(body.value);
+    const selected = sets.find(item => item.id === body.set);
     const orderQuantity = Number(body.quantity);
+    const orderValue = selected ? selected.price * orderQuantity : Number(body.value);
     const eventId = String(body.eventId || crypto.randomUUID());
     const phone = String(body.phone || '').replace(/\D/g, '');
 
@@ -67,7 +69,7 @@ export async function POST(request: Request) {
               currency: 'NGN',
               value: orderValue,
               num_items: orderQuantity,
-              content_name: '12-Piece Glass Container Set',
+              content_name: selected ? selected.name + ' (' + selected.count + ' bowls)' : '12-Piece Glass Container Set',
               content_type: 'product',
             },
           }],

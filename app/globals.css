@@ -130,3 +130,41 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outlin
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.catalogue { padding-block: 44px; scroll-margin-top: 80px; }
+.catalogue-title, .set-tabs, .photo-strip, .sizes-included { display: flex; gap: 10px; align-items: center; }
+.catalogue-title { justify-content: space-between; flex-wrap: wrap; color: var(--green); font-size: 14px; }
+.catalogue h1 { font: 500 clamp(34px, 4vw, 60px)/1.1 Georgia, serif; letter-spacing: -.04em; color: var(--ink); }
+.catalogue em { color: var(--green); }
+.catalogue button { cursor: pointer; }
+.set-tabs { margin: 26px 0; }
+.set-tabs button { padding: 11px 24px; border: 1px solid #abbcaf; border-radius: 40px; font-weight: bold; }
+.set-tabs button[aria-pressed=true] { background: var(--green); color: white; }
+.shop-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 5%; }
+.gallery { min-width: 0; }
+.main-photo { width: 100%; aspect-ratio: 1.12; object-fit: contain; background: #f7efe6; border-radius: 20px; }
+.photo-strip { overflow-x: auto; padding: 12px 0; }
+.photo-strip button { flex: 0 0 53px; padding: 2px; border: 2px solid transparent; border-radius: 10px; }
+.photo-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.set-list { display: grid; gap: 8px; }
+.set-list button { display: grid; grid-template-columns: 1fr auto; text-align: left; border-radius: 14px; border: 1px solid var(--line); background: var(--card); padding: 13px 16px; }
+.set-list button[aria-pressed=true], .photo-strip button[aria-pressed=true] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: #edf4e6; }
+.set-list small { grid-column: 1 / -1; margin-top: 3px; color: #47584e; }
+.summary { margin-top: 18px; }
+.summary strong { font-size: 24px; }
+.summary del { color: #636963; margin: 0 8px; }
+.summary p span { display: inline-block; color: var(--green); font-size: 14px; font-weight: bold; }
+.sizes-included { margin-block: 14px; }
+.sizes-included button { font-weight: bold; font-size: 13px; }
+.sizes-included img { width: 100px; aspect-ratio: 1.4; object-fit: cover; border-radius: 8px; margin-bottom: 4px; }
+.summary .primary-button { width: 100%; margin-top: 14px; justify-content: center; }
+.classic-info > summary { padding: 22px; text-align: center; background: #e4ebdf; cursor: pointer; font-weight: bold; }
+@media(max-width: 800px) {
+  .catalogue { padding-block: 24px; }
+  .shop-grid { grid-template-columns: 100%; gap: 8px; }
+  .main-photo { height: min(32vh, 325px); }
+  .set-tabs { margin: 18px 0; gap: 6px; }
+  .set-tabs button { flex: 1; padding: 10px 0; font-size: 14px; }
+  .set-list button { padding: 11px; font-size: 14px; }
+  .sizes-included { flex-wrap: wrap; }
+}
