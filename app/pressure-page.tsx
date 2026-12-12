@@ -32,7 +32,7 @@ function CheckIcon() {
   return <svg className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" strokeWidth="1.8" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="m8 12 2.5 2.5L16 9" /></svg>;
 }
 
-const imagePath = (id: number) => '/bowls/' + id + '.webp';
+const imagePath = (id: number) => '/bowls/' + id + '.webp' + (id === 9 ? '?v=rhombus' : '');
 
 export default function PressurePage() {
   const [selected, setSelected] = useState(sets[0]);
@@ -46,6 +46,7 @@ export default function PressurePage() {
     setPhoto(0);
   }
 
+  const alternative = amber ? bowls[0] : amberBowl;
   const photos = selected.mix.length
     ? visibleBowls.flatMap((bowl, size) => selected.mix[size] ? bowl.photos.map((id, index) => ({
         src: imagePath(id), size, alt: bowl.name + ' · ' + bowl.size + ', photo ' + (index + 1),
@@ -55,6 +56,13 @@ export default function PressurePage() {
         { src: '/glass-set-stack.jpg', size: -1, alt: 'Kitchen Classics · stack' },
         { src: '/glass-set-box.jpg', size: -1, alt: 'Kitchen Classics · box' },
       ];
+
+  if (selected.mix[0]) {
+    photos.splice(1, 0, {
+      src: imagePath(alternative.photos[0]), size: 0,
+      alt: alternative.name + ' · 1 L option',
+    });
+  }
 
   return (
     <div className="storefront">
@@ -83,7 +91,7 @@ export default function PressurePage() {
                 {photos.map((item, index) => (
                   <button key={item.src} aria-pressed={photo === index} aria-label={item.alt}
                     onClick={() => setPhoto(index)}>
-                    <img src={item.src} alt="" />
+                    <img src={item.src} alt="" style={{objectFit: 'contain'}} />
                   </button>
                 ))}
               </div>
@@ -115,7 +123,7 @@ export default function PressurePage() {
                 <div className="sizes-included">
                   {selected.mix.map((qty, i) => qty > 0 && (
                     <button key={i} onClick={() => setPhoto(photos.findIndex(item => item.size === i))}>
-                      <img src={imagePath(visibleBowls[i].photos[0])} alt={visibleBowls[i].name} />
+                      <img style={{objectFit: 'contain'}} src={imagePath(visibleBowls[i].photos[0])} alt={visibleBowls[i].name} />
                       {qty} bowls<br />{bowls[i].size} each
                     </button>
                   ))}
