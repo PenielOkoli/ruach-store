@@ -42,7 +42,7 @@ export default function PressurePage() {
   const photos = selected.mix.length
     ? bowls.flatMap((bowl, size) => selected.mix[size] ? bowl.photos.map((id, index) => ({
         src: imagePath(id), size, alt: bowl.name + ' · ' + bowl.size + ', photo ' + (index + 1),
-      })) : [])
+      })) : []).sort((a, b) => Number(b.size === 3) - Number(a.size === 3))
     : [
         { src: '/glass-set-scale.webp', size: -1, alt: 'Round, square and rectangular bowls stacked on a kitchen counter for size comparison. Video caption reads “It’s on a huge sale now”.' },
         { src: '/glass-set-stack.jpg', size: -1, alt: 'Kitchen Classics · stack' },
@@ -100,7 +100,7 @@ export default function PressurePage() {
                     </button>
                   ))}
                 </div>
-                <p><strong>{money(selected.price)}</strong> {selected.regular > selected.price && <><del>{money(selected.regular)}</del>
+                <p><strong>{money(selected.price)}</strong> {selected.regular > selected.price && <><del>{(selected.id === 'batch' || selected.id === 'bulk') && 'Reference price '}{money(selected.regular)}</del>
                   <span>Save {money(selected.regular - selected.price)}</span></>}
                 </p>
                 <a href="#order" className="primary-button">Order {selected.count} bowls →</a>
@@ -131,7 +131,7 @@ export default function PressurePage() {
             <div className="health-grid">
               {bowls.map((bowl, i) => (
                 <article key={bowl.size}>
-                  <img loading="lazy" style={{objectFit:'contain'}} src={imagePath([3,1,2,10][i])} alt={bowl.name} />
+                  <img loading="lazy" style={{objectFit:'contain'}} src={imagePath([3,1,2,12][i])} alt={bowl.name} />
                   <h3>{bowl.size} · {['Fruit and snacks','Lunch and leftovers','Soups and stews','Bulk cooking'][i]}</h3>
                   <p>{bowl.name}</p>
                 </article>
