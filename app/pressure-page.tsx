@@ -125,7 +125,7 @@ export default function PressurePage() {
         <section className="health-section">
           <div className="shell">
             <div className="section-intro centered">
-              <p className="eyebrow">Inside the 6 and 8 bowl sets</p>
+              <p className="eyebrow">Explore our 6, 8 and 12-piece sets</p>
               <h2>Which size <em>fits your meals?</em></h2>
             </div>
             <div className="health-grid">
@@ -137,6 +137,17 @@ export default function PressurePage() {
                 </article>
               ))}
             </div>
+            {sets.filter(item => item.id === 'classic').map(item => (
+              <a key={item.id} href="#sizes" onClick={() => choose(item)}
+                style={{display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'center', gap:24, marginTop:24, padding:20, background:'white', border:'1px solid var(--line)', color:'var(--ink)'}}>
+                <img loading="lazy" src="/glass-set-scale.webp" alt="Kitchen Classics glass bowls stacked by shape" width="190" height="172" style={{maxWidth:'100%',height:'auto'}} />
+                <div style={{flex:'1 1 260px'}}>
+                  <h3 style={{fontSize:'clamp(1.3rem, 3vw, 2rem)',fontWeight:800,lineHeight:1.15}}>Or the Classic 12-piece combo</h3>
+                  <p style={{marginBlock:10,color:'var(--muted)'}}>{contents(item)}</p>
+                  <strong style={{color:'var(--green)'}}>{money(item.price)} · View set →</strong>
+                </div>
+              </a>
+            ))}
             <p style={{textAlign:'center',marginTop:32}}><a className="primary-button" href="#sizes">Compare all sets ↑</a></p>
           </div>
         </section>
