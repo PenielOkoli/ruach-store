@@ -7,24 +7,21 @@ import CheckoutForm from '@/components/CheckoutForm';
 import PayOnDelivery from '@/components/PayOnDelivery';
 
 const features = [
-  ['Airtight & leak-proof seal', 'Secure locking lids keep air out and freshness in, so soups, sauces, and liquids stay put.'],
-  ['12-piece complete set', 'Four square, four round, and four rectangular containers cover meal prep, leftovers, snacks, and family meals.'],
-  ['Premium borosilicate glass', 'A clean, non-porous surface does not absorb food smells or stain over time.'],
-  ['Storage and reheating', 'Check the markings on each bowl for its recommended uses.'],
-  ['Save money on food waste', 'Keep meals fresher for longer instead of throwing away spoiled leftovers.'],
-  ['Clear glass bowls', 'See what’s inside without opening every lid.'],
-  ['Space-saving stackable design', 'The pieces stack neatly in your fridge, freezer, or cabinets to save space.'],
-  ['Dishwasher safe & easy to clean', 'No staining, no lingering odors, and no scrubbing required after every meal.'],
+  ['Clear glass', 'Spot leftovers without lifting the lid.'],
+  ['Matching lids', 'Each bowl comes with its own cover.'],
+  ['A size for each meal', 'Pack a single lunch or save a family portion.'],
+  ['Stackable bowls', 'Make more room on the fridge shelf.'],
+  ['Easy to clean', 'Smooth glass makes washing up simple.'],
+  ['Flexible sets', 'Choose matching bowls or a mix of sizes.'],
 ];
 
-const boxItems = ['4 square containers', '4 round containers', '4 rectangular containers', '12 airtight locking lids', 'Borosilicate glass', 'Freezer safe', 'Microwave safe', 'Dishwasher safe'];
 const specs = [
-  ['Set size', '12 pieces'],
-  ['Sizes', '4 square, 4 round, 4 rectangular'],
-  ['Material', 'Borosilicate glass'],
-  ['Lid style', 'Four-clip airtight seal'],
-  ['Use', 'Freezer, microwave, and dishwasher safe'],
-  ['Capacity range', '150 ml to 1040 ml'],
+  ['Set options', '6, 8 or 12 bowls'],
+  ['6-bowl sets', '1.5 L, 2 L or mixed sizes'],
+  ['8-bowl sets', '1 L or mixed sizes'],
+  ['Available large sizes', '1 L, 1.5 L and 2 L'],
+  ['12-bowl set', '150 ml to 1,040 ml'],
+  ['Included', 'One lid per bowl'],
   ['Delivery', 'Pay on delivery across Nigeria'],
 ];
 
@@ -113,19 +110,48 @@ export default function PressurePage() {
         </section>
         <section id="features" className="product-video-section product-video-secondary"><div className="shell"><div className="section-intro centered"><p className="eyebrow">A closer look</p><h2>Fresh food, <em>less waste.</em></h2><p>See how the glass containers fit into everyday meal prep, leftovers, and a more organized kitchen.</p></div><video className="product-video" controls playsInline preload="metadata"><source src="/glass-storage-video-2.mp4" type="video/mp4" />Your browser does not support the video element.</video></div></section>
         <section className="feature-band"><div className="shell"><div className="section-intro"><p className="eyebrow">Features</p><h2>Everything your kitchen needs for <em>better storage.</em></h2><p>Save money, eat healthier, and enjoy a beautifully organized kitchen with less effort every day.</p></div><div className="feature-grid">{features.map(([title, description]) => <article className="feature-card" key={title}><div className="feature-icon"><CheckIcon /></div><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>
-        <section className="specs-section shell"><div className="section-intro"><p className="eyebrow">Kitchen Classics · 12-piece specifications</p><h2>Glass that fits<br /><em>real life.</em></h2><p>Store leftovers, prep lunches, and reheat meals in the same durable containers without stains, trapped smells, or a cupboard full of mismatched pieces.</p></div><div className="specs-table">{specs.map(([label, value]) => <div className="spec-row" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></section>
-        <section id="how-it-works" className="how-section shell"><div className="section-intro centered"><p className="eyebrow">Simple from the first use</p><h2>From fridge to table<br /><em>in three steps.</em></h2></div><div className="steps-grid"><article><span>01</span><h3>Prep and store</h3><p>Choose the shape and size that fits your meal, then snap the lid closed.</p></article><article><span>02</span><h3>Reheat with ease</h3><p>Check the care instructions for your bowl before reheating.</p></article><article><span>03</span><h3>Clean and stack</h3><p>Put the set in the dishwasher, then stack the pieces neatly for the next meal.</p></article></div></section>
-        <section className="health-section"><div className="shell"><div className="section-intro centered"><p className="eyebrow">Everyday kitchen benefits</p><h2>Why glass belongs in your kitchen, <em>not plastic.</em></h2></div><div className="health-grid"><article><img src="/glass-set-box.jpg" alt="Clean glass containers with food" /><h3>See what’s inside</h3><p>Spot leftover stew, sliced fruit or tomorrow’s lunch at a glance.</p></article><article><img src="/glass-set-lifestyle.jpg" alt="Glass containers arranged in a kitchen" /><h3>Keep meals organised</h3><p>Stack portions together so the next meal is easy to find.</p></article><article><img src="/glass-set-stack.jpg" alt="Kitchen Classics bowl sizes" /><h3>Easy to clean</h3><p>Smooth glass is easy to wash after soups, sauces and stews.</p></article></div></div></section>
-        <details className="classic-info" id="kitchen-classics">
-          <summary>Explore the original 12-piece set · More photos and video</summary>
-        <section className="product-video-section"><div className="shell"><div className="section-intro centered"><p className="eyebrow">See the set in your kitchen</p><h2>Organized storage, <em>made simple.</em></h2><p>See why these 12 pieces are the sizes you will actually reach for every day.</p></div><video className="product-video" controls playsInline preload="metadata"><source src="/glass-storage-video.mp4" type="video/mp4" />Your browser does not support the video element.</video></div></section>
-
-
-        <section className="shell"><div className="diagram-wrap"><img src="/glass-set-hero.jpg" alt="12-piece borosilicate glass food storage container set" /><div><p className="eyebrow">A closer look</p><h3>Clear, clean, and ready<br />for every meal.</h3><p>The non-porous glass surface helps keep food tasting fresh while the locking lids help prevent leaks.</p></div></div></section>
-        <section className="video-feature video-feature-dark"><div className="shell video-feature-inner"><div className="video-feature-copy"><p className="eyebrow">Made for everyday storage</p><h2>Fresh food,<br /><em>less clutter.</em></h2><p>Three useful shapes give you a reliable place for leftovers, snacks, sauces, and full meals.</p></div><div className="video-card"><img src="/glass-set-lifestyle.jpg" alt="Glass food storage containers organized in a kitchen" /></div></div></section>
-        <section className="box-section shell"><div className="box-image"><img src="/glass-set-box.jpg" alt="Complete 12-piece glass food storage set" /></div><div className="box-copy"><p className="eyebrow">Please check the sizes</p><h2>Here&apos;s what<br /><em>you receive.</em></h2><p>Our set contains practical sizes for storing family meals, leftovers, and snacks.</p><ul>{boxItems.map((item) => <li key={item}><span>+</span>{item}</li>)}</ul></div></section>
-        <section className="video-feature video-feature-light"><div className="shell video-feature-inner"><div className="video-feature-copy"><p className="eyebrow">One more look</p><h2>Every piece<br /><em>has a place.</em></h2><p>Stack the shapes together, keep your fridge calm, and find the right container when you need it.</p></div><div className="video-card"><img src="/glass-set-stack.jpg" alt="Stacked glass food storage containers with lids" /></div></div></section>
-        </details>
+        <section className="specs-section shell"><div className="section-intro"><p className="eyebrow">Compare the sets</p><h2>Glass that fits<br /><em>real life.</em></h2><p>Choose six or eight larger bowls for full meals, or twelve smaller bowls for snacks, sauces and sides.</p></div><div className="specs-table">{specs.map(([label, value]) => <div className="spec-row" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></section>
+        <section id="how-it-works" className="how-section shell"><div className="section-intro centered"><p className="eyebrow">Simple from the first use</p><h2>From fridge to table<br /><em>in three steps.</em></h2></div><div className="steps-grid"><article><span>01</span><h3>Prep and store</h3><p>Choose the shape and size that fits your meal, then snap the lid closed.</p></article><article><span>02</span><h3>Reheat with ease</h3><p>Check the care instructions for your bowl before reheating.</p></article><article><span>03</span><h3>Clean and stack</h3><p>Wash and dry the bowls, then stack them for the next meal.</p></article></div></section>
+        <section className="video-feature video-feature-light">
+          <div className="shell video-feature-inner">
+            <div className="video-feature-copy">
+              <p className="eyebrow">Everyday glass storage</p>
+              <h2>Cook today.<br /><em>Pack tomorrow’s lunch.</em></h2>
+              <p>Keep fruit ready for breakfast, portion out jollof rice for work and save the rest of the stew for dinner.</p>
+            </div>
+            <img src="/glass-kitchen.webp" width="1152" height="768" loading="lazy" style={{width:'100%',height:'auto'}} alt="Glass bowls with sliced fruit, jollof rice and chicken, and a family portion of stew" />
+          </div>
+        </section>
+        <section className="health-section">
+          <div className="shell">
+            <div className="section-intro centered">
+              <p className="eyebrow">Inside the 6 and 8 bowl sets</p>
+              <h2>Which size <em>fits your meals?</em></h2>
+            </div>
+            <div className="health-grid">
+              {bowls.map((bowl, i) => (
+                <article key={bowl.size}>
+                  <img loading="lazy" style={{objectFit:'contain'}} src={imagePath([3,1,2][i])} alt={bowl.name} />
+                  <h3>{bowl.size} · {['Fruit and snacks','Lunch and leftovers','Soups and stews'][i]}</h3>
+                  <p>{bowl.name}</p>
+                </article>
+              ))}
+            </div>
+            <p style={{textAlign:'center',marginTop:32}}><a className="primary-button" href="#sizes">Compare all sets ↑</a></p>
+          </div>
+        </section>
+        {selected.count === 12 && (
+          <details className="classic-info" id="kitchen-classics">
+            <summary>Kitchen Classics · Watch the 12-bowl demo</summary>
+            <section className="product-video-section">
+              <div className="shell">
+                <video className="product-video" controls playsInline preload="none" poster="/glass-set-scale.webp">
+                  <source src="/glass-storage-video.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </section>
+          </details>
+        )}
         <section className="review-section shell"><div className="section-intro centered"><p className="eyebrow">Reviews</p><h2>Loved by families across <em>Nigeria.</em></h2></div><div className="review-grid"><article><p>“My soups and stews stay fresh for days without leaking or smelling up the fridge. My kitchen finally looks organized.”</p><strong>Mrs. Funke Adeyemi</strong><span>Busy mum, Lagos</span></article><article><p>“I pack my kids&apos; lunches in them, reheat food straight in the microwave, and clean up takes seconds.”</p><strong>Mr. Emeka Okonkwo</strong><span>Father of three, Abuja</span></article><article><p>“They keep food fresh and stack neatly in my fridge. This set has become one of the best upgrades in my kitchen.”</p><strong>Mrs. Adaora Chukwu</strong><span>Port Harcourt</span></article></div></section>
         <section className="trust-section"><div className="shell"><div className="section-intro centered"><p className="eyebrow">Why order from us now?</p><h2>A safer, simpler way to <em>store food.</em></h2></div><div className="trust-grid"><article><strong>01</strong><h3>Trusted support</h3><p>Our customer care team stays available to guide and support you after you order.</p></article><article><strong>02</strong><h3>Free doorstep delivery</h3><p>We deliver straight to your doorstep at no extra cost across Nigeria.</p></article><article><strong>03</strong><h3>1-year warranty</h3><p>Your purchase is risk-free. Factory defects are covered by our warranty policy.</p></article><article><strong>04</strong><h3>Fast nationwide delivery</h3><p>Your set can arrive within 3 to 5 business days depending on your location.</p></article></div></div></section>
         <PayOnDelivery />
