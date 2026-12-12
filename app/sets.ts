@@ -14,7 +14,7 @@ export const sets = [
     use: 'Keep rice and sides in three medium bowls and mains in three deep bowls.' },
   { id: 'midweek', name: 'Midweek Meals', count: 6, mix: [0, 6, 0], price: 127000, regular: 156000,
     use: 'Six matching rectangular bowls for generous portions of pasta, rice and beans.' },
-  { id: 'batch', name: 'The Big Batch Duo', count: 6, mix: [0, 0, 3, 3], price: 146000, regular: 192000,
+  { id: 'batch', name: 'The Big Batch Duo', count: 6, mix: [0, 0, 3, 3], price: 178000, regular: 241500,
     use: 'Pack stew in the round bowls and family portions of rice in the larger ones.' },
   { id: 'bulk', name: 'The Ultimate Bulk Set', count: 6, mix: [0, 0, 0, 6], price: 196000, regular: 296000,
     use: 'Six extra-large bowls for big pots of soup, stew and jollof rice.' },
