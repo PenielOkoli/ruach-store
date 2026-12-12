@@ -11,7 +11,7 @@ declare global {
 
 import { contents, money, type BowlSet } from '@/app/sets';
 
-export default function CheckoutForm({ selected, design }: { selected: BowlSet; design: string }) {
+export default function CheckoutForm({ selected }: { selected: BowlSet }) {
   const [quantity, setQuantity] = useState(1);
   const total = selected.price * quantity;
   const description = selected.name + ' (' + selected.count + ' bowls)';
@@ -47,8 +47,7 @@ export default function CheckoutForm({ selected, design }: { selected: BowlSet; 
 
     const formData = new FormData(formRef.current);
     const selectedOrder = { value: total, quantity };
-    if (design) formData.set('1-litre bowl design', design);
-    formData.set('Quantity', quantity + (quantity === 1 ? ' set of ' : ' sets of ') + description + ' · ' + contents(selected) + ' per set' + (design ? ' · 1 L: ' + design : '') + ' · ' + money(total));
+    formData.set('Quantity', quantity + (quantity === 1 ? ' set of ' : ' sets of ') + description + ' · ' + contents(selected) + ' per set' + ' · ' + money(total));
     const eventId = crypto.randomUUID();
 
     if (selectedOrder) {
@@ -199,7 +198,6 @@ export default function CheckoutForm({ selected, design }: { selected: BowlSet; 
         <div>
           <strong>{description}</strong>
           <p>Each set includes {contents(selected)}.</p>
-          {design && <p>1-litre bowls: {design} · <a href="#bowl-style" style={{textDecoration:'underline'}}>Change</a></p>}
           <a className="underline" href="#sizes">Change set</a>
           <label htmlFor="set-count" className="block mt-4">Number of sets</label>
           <select id="set-count" name="Quantity" className="w-full p-3" value={quantity}
